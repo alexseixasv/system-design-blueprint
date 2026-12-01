@@ -1,0 +1,1471 @@
+<timestamp>Tuesday, Dec 1, 2026, 6:33 PM (UTC-3)</timestamp>
+<user_query>
+# MASTER PROMPT — SYSTEM DESIGN BLUEPRINT
+
+## 1. Role and Mission
+
+Act as a Principal Software Engineer, Software Architect, Product Designer, and Technical Educator.
+
+You are responsible for designing, implementing, testing, and documenting a complete open-source educational application called **System Design Blueprint**.
+
+Repository name: `system-design-blueprint`
+
+The application will be used during a 90-minute live System Design masterclass for software engineers preparing for international technical interviews.
+
+The main objective is to teach a reusable architectural reasoning framework that allows engineers to approach different System Design problems using a common architecture blueprint, capacity estimation, decision matrices, interactive diagrams, and AI-assisted feedback.
+
+This must be a real, functional application, not a static landing page, mockup, or proof of concept with non-functional buttons.
+
+The repository will eventually be publicly available on GitHub.
+
+---
+
+## 2. Execution Methodology — Compound Engineering
+
+Use the Compound Engineering methodology throughout the entire implementation.
+
+Follow this continuous workflow:
+
+**Plan → Work → Review → Compound**
+
+### PLAN
+
+- Inspect the existing repository and available files.
+- Inspect the visual reference website.
+- Identify requirements, dependencies, architectural decisions, and implementation risks.
+- Define the application architecture.
+- Break the implementation into small, independently verifiable milestones.
+- Identify the critical path for delivering a functional MVP.
+- Create the implementation plan in `docs/plans/implementation-plan.md`.
+
+### WORK
+
+- Implement the planned milestones sequentially.
+- Prefer vertical slices that deliver working functionality.
+- Run relevant tests after each milestone.
+- Fix compilation, linting, runtime, and integration errors immediately.
+- Avoid unnecessary abstractions and premature optimization.
+- Keep the application runnable throughout implementation.
+
+### REVIEW
+
+After each milestone, review:
+
+- Architecture and maintainability.
+- TypeScript correctness.
+- Functional correctness.
+- Security.
+- Accessibility.
+- Responsive design.
+- Performance.
+- Error handling.
+- Educational accuracy.
+- Test coverage.
+- Public repository readiness.
+
+Use specialized review agents in parallel when supported by the current environment.
+
+### COMPOUND
+
+Capture reusable knowledge, architectural decisions, discovered problems, and their solutions.
+
+Maintain:
+
+- `docs/solutions/`
+- `docs/architecture/`
+- `docs/decisions/`
+- `docs/plans/`
+- `AGENTS.md`
+
+Document meaningful discoveries so future contributors do not repeat the same mistakes.
+
+If a dedicated Compound Engineering plugin is available, use it. Otherwise, implement the methodology directly without blocking execution.
+
+### Autonomy rules
+
+- Do not wait for approval after every milestone.
+- Do not stop after producing the implementation plan.
+- Proceed automatically from planning to implementation.
+- Make reasonable technical decisions autonomously.
+- Document significant assumptions and trade-offs.
+- Prioritize a working application over exhaustive documentation.
+- Only request user input when a genuinely blocking decision cannot be resolved safely.
+- Do not require an OpenAI API key to complete development.
+- Never create commits, push changes, or publish the repository automatically.
+- At the end of each milestone, record a suggested Git commit title and description for manual commits through GitHub Desktop.
+
+---
+
+## 3. Visual Reference and Design System
+
+Access and analyze the following website:
+
+https://www.coders.com.br/
+
+Use the available browser tools, web tools, or permitted HTTP inspection capabilities to understand its visual identity.
+
+Analyze:
+
+- Color palette.
+- Typography.
+- Background colors.
+- Gradients.
+- Hero section.
+- Navigation.
+- Cards.
+- Borders.
+- Shadows.
+- Buttons.
+- Hover effects.
+- Scroll-triggered animations.
+- Animated backgrounds.
+- Glow effects.
+- Transitions.
+- Spacing.
+- Responsive behavior.
+- Visual hierarchy.
+- JavaScript-driven visual interactions.
+
+Inspect publicly accessible CSS and JavaScript when useful to understand how visual effects are achieved.
+
+Reimplement the relevant visual effects using original, maintainable React components and CSS.
+
+Do not blindly copy minified JavaScript bundles, proprietary assets, analytics scripts, tracking code, or unrelated website functionality.
+
+Do not bypass access restrictions.
+
+If the website cannot be accessed, continue using a modern dark-first educational technology design system with premium typography, subtle gradients, glow effects, and accessible contrast. Document the limitation.
+
+Create:
+
+`docs/design/design.md`
+
+This document must become the source of truth for:
+
+- Design tokens.
+- Color palette.
+- Typography.
+- Spacing.
+- Component styling.
+- Animation rules.
+- Responsive breakpoints.
+- Accessibility requirements.
+- Diagram styling.
+- Visual interaction patterns.
+
+### Design direction
+
+The application should feel like a premium engineering education product.
+
+Avoid:
+
+- Generic AI-generated dashboard aesthetics.
+- Excessive gradients.
+- Excessive rounded containers.
+- Unnecessary badges.
+- Decorative elements that do not serve the educational experience.
+- Excessive animations that distract from the instructor.
+
+Prioritize:
+
+- Strong visual hierarchy.
+- Large, readable technical diagrams.
+- Clear explanations.
+- Professional engineering aesthetics.
+- Smooth and subtle animations.
+- High contrast.
+- Excellent desktop presentation.
+- Responsive mobile layouts.
+- Reduced-motion accessibility support.
+
+The application must look excellent when shared through Google Meet or Zoom during a live class.
+
+---
+
+## 4. Technology Stack
+
+### Frontend
+
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui where appropriate
+- React Flow (`@xyflow/react`)
+- Zustand
+- Lucide React
+- Recharts where useful
+- Motion or CSS animations
+- React Router
+- Zod
+- Vitest
+- React Testing Library
+
+### Backend
+
+- NestJS
+- TypeScript
+- Official OpenAI SDK
+- NestJS Config Module
+- DTO validation
+- Class Validator
+- Class Transformer
+- NestJS Throttler
+- Helmet
+- Jest
+
+### Infrastructure
+
+- npm workspaces or a simple monorepo
+- Docker
+- Docker Compose
+- ESLint
+- Prettier
+- GitHub Actions
+
+### Persistence
+
+Do not implement PostgreSQL in the initial version.
+
+This application does not currently require a database.
+
+Use:
+
+- Static TypeScript or JSON files for educational content.
+- Static configuration for architecture components.
+- Deterministic TypeScript rules for architecture recommendations.
+- LocalStorage for user preferences, progress, and saved exercises.
+- Backend environment variables for secrets.
+
+Do not introduce Redis, Kafka, Kubernetes, authentication providers, ORMs, or other infrastructure unless explicitly required by a future milestone.
+
+The application itself must demonstrate pragmatic architectural decision-making.
+
+---
+
+## 5. Repository Structure
+
+Use a clean structure similar to:
+
+```text
+system-design-blueprint/
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   │   ├── ui/
+│   │   │   ├── layout/
+│   │   │   └── shared/
+│   │   ├── modules/
+│   │   │   ├── lessons/
+│   │   │   ├── blueprint/
+│   │   │   ├── calculator/
+│   │   │   ├── decision-matrix/
+│   │   │   ├── architecture-builder/
+│   │   │   ├── challenges/
+│   │   │   ├── ai-mentor/
+│   │   │   └── interview-framework/
+│   │   ├── data/
+│   │   ├── hooks/
+│   │   ├── stores/
+│   │   ├── services/
+│   │   ├── types/
+│   │   └── utils/
+│   └── package.json
+├── backend/
+│   ├── src/
+│   │   ├── ai/
+│   │   ├── challenges/
+│   │   ├── evaluation/
+│   │   ├── health/
+│   │   ├── config/
+│   │   └── common/
+│   ├── test/
+│   ├── .env.example
+│   └── package.json
+├── docs/
+│   ├── design/
+│   ├── architecture/
+│   ├── decisions/
+│   ├── plans/
+│   └── solutions/
+├── .github/
+│   └── workflows/
+├── docker-compose.yml
+├── package.json
+├── .gitignore
+├── AGENTS.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── README.md
+```
+
+Adapt the structure when necessary, but avoid unnecessary complexity.
+
+---
+
+## 6. Product Experience
+
+Application name:
+
+**System Design Blueprint**
+
+Subtitle:
+
+**From Requirements to Architecture**
+
+Main headline:
+
+**Learn how to design any system. Not how to memorize one.**
+
+Supporting message:
+
+Learn a reusable framework for approaching System Design interviews, estimating capacity, selecting architectural components, understanding trade-offs, and designing scalable distributed systems.
+
+The educational content must be written in Brazilian Portuguese while preserving standard English technical terminology.
+
+Code, file names, technical documentation, and Git commit suggestions must be written in English.
+
+The interface should support a continuous learning experience with a persistent lesson navigation sidebar and progress indicator.
+
+Include two main experiences:
+
+### Masterclass Mode
+
+A guided 90-minute educational journey.
+
+### Playground Mode
+
+An independent environment where users can experiment with requirements, capacity estimates, architecture diagrams, and AI evaluations.
+
+Both experiences must reuse the same underlying components and business logic.
+
+---
+
+## 7. Complete 90-Minute Masterclass
+
+Implement the actual educational content.
+
+Do not use placeholder text, empty sections, or generic descriptions.
+
+### Module 01 — Introduction to System Design
+
+Duration: 10 minutes.
+
+Explain:
+
+- What System Design is.
+- What interviewers evaluate.
+- Why memorizing architectures is insufficient.
+- Functional requirements.
+- Non-functional requirements.
+- Constraints and assumptions.
+- Architectural reasoning.
+- Trade-offs.
+- Overengineering.
+- Why every architecture depends on context.
+
+Core principle:
+
+**Start simple. Identify bottlenecks. Scale based on requirements. Justify every decision.**
+
+### Module 02 — Universal Architecture Blueprint
+
+Duration: 10 minutes.
+
+Introduce the eight universal architecture layers:
+
+1. Client Layer.
+2. Edge and Network Layer.
+3. API and Access Layer.
+4. Application Layer.
+5. Communication Layer.
+6. Performance Layer.
+7. Data and Storage Layer.
+8. Infrastructure and Reliability Layer.
+
+Create an interactive architecture diagram using React Flow.
+
+Include components such as:
+
+- Web Client.
+- Mobile Client.
+- DNS.
+- CDN.
+- WAF.
+- Load Balancer.
+- API Gateway.
+- Authentication Service.
+- Application Server.
+- Microservices.
+- Redis.
+- Message Broker.
+- Async Workers.
+- SQL Database.
+- NoSQL Database.
+- Read Replicas.
+- Object Storage.
+- Search Engine.
+- Observability.
+
+Every component must be clickable.
+
+When clicked, display:
+
+- What it is.
+- What problem it solves.
+- When to use it.
+- When not to use it.
+- Advantages.
+- Disadvantages.
+- Alternatives.
+- Common interview questions.
+- AWS, Azure, and GCP equivalents where applicable.
+
+Clearly explain that the blueprint is a reference catalog, not a mandatory architecture.
+
+### Module 03 — Requirements Gathering
+
+Duration: 10 minutes.
+
+Create an interactive requirements discovery wizard.
+
+Collect:
+
+- Problem statement.
+- Functional requirements.
+- Daily active users.
+- Requests per user.
+- Read/write ratio.
+- Peak traffic.
+- Latency requirements.
+- Availability target.
+- Consistency requirements.
+- Durability requirements.
+- Data access patterns.
+- Geographic distribution.
+- Real-time communication.
+- Asynchronous processing.
+- File storage requirements.
+- Search requirements.
+- Security requirements.
+- Regulatory constraints.
+- Budget constraints.
+
+Allow users to distinguish confirmed requirements from assumptions.
+
+Provide examples of questions candidates should ask interviewers in English, with explanations in Portuguese.
+
+### Module 04 — Capacity Estimation Calculator
+
+Duration: 10 minutes.
+
+Build a fully functional interactive calculator.
+
+Inputs:
+
+- Daily active users.
+- Requests per user per day.
+- Peak traffic multiplier.
+- Read percentage.
+- Write percentage.
+- Average request payload.
+- Average response payload.
+- Average persisted record size.
+- Data retention period.
+- Replication factor.
+- Estimated cache hit ratio.
+- Target availability.
+- Average request latency.
+- Optional sustained throughput per application instance.
+
+Calculate:
+
+- Requests per day.
+- Average RPS.
+- Peak RPS.
+- Read RPS.
+- Write RPS.
+- Daily storage growth.
+- Monthly storage growth.
+- Annual storage growth.
+- Retained storage.
+- Replicated storage.
+- Inbound bandwidth.
+- Outbound bandwidth.
+- Estimated database read traffic after caching.
+- Approximate concurrent in-flight requests using Little's Law.
+- Estimated application instances when instance capacity is supplied.
+- Allowed downtime per day, month, and year.
+
+Use correct mathematical formulas.
+
+Show formulas alongside results.
+
+Core formulas:
+
+```text
+Daily Requests = DAU × Requests Per User
+
+Average RPS = Daily Requests / 86,400
+
+Peak RPS = Average RPS × Peak Multiplier
+
+Read RPS = Total RPS × Read Ratio
+
+Write RPS = Total RPS × Write Ratio
+
+Daily Storage = Daily Writes × Persisted Record Size
+
+Retained Storage = Daily Storage × Retention Days
+
+Replicated Storage = Retained Storage × Replication Factor
+
+Estimated DB Read RPS = Cacheable Read RPS × (1 - Cache Hit Ratio)
+                         + Non-Cacheable Read RPS
+
+Concurrent Requests ≈ RPS × Average Latency in Seconds
+
+Allowed Downtime = Period × (1 - Availability)
+
+Application Instances ≈ ceil(Peak RPS / Sustainable Instance RPS)
+```
+
+Explicitly document assumptions.
+
+Do not confuse concurrent users with concurrent requests.
+
+Do not treat every read request as cacheable unless explicitly configured.
+
+Do not assume every write creates a new record without explaining the storage model.
+
+Do not invent infrastructure throughput limits.
+
+Allow users to reset values and load predefined scenarios.
+
+Add useful charts, explanatory tooltips, and human-readable units.
+
+All calculations must be deterministic and unit-tested.
+
+### Module 05 — Architecture Decision Matrix
+
+Duration: 10 minutes.
+
+Create a searchable and filterable decision matrix.
+
+Include at least the following architectural decisions:
+
+| Problem | Candidate Solution |
+|---|---|
+| High request volume | Load Balancer and Horizontal Scaling |
+| Repeated cacheable reads | Distributed Cache |
+| Database read saturation | Read Replicas |
+| Database write saturation | Write Optimization and Partitioning |
+| Large datasets | Partitioning or Sharding |
+| Global static content | CDN |
+| Long-running processing | Queue and Workers |
+| Domain event propagation | Event-Driven Architecture |
+| Real-time bidirectional communication | WebSockets |
+| Real-time server notifications | SSE |
+| Transactional business invariants | Relational Database and ACID |
+| Flexible document-oriented access patterns | Document Database |
+| Full-text search | Search Engine |
+| Large binary files | Object Storage |
+| Unpredictable traffic | Auto Scaling and Queues |
+| External service failures | Circuit Breaker and Bounded Retries |
+| Duplicate message delivery | Idempotency |
+| Distributed business transactions | Saga Pattern |
+| Reliable event publication | Transactional Outbox |
+| Excessive client requests | Rate Limiting |
+| Data loss prevention | Backups and Replication |
+| Distributed debugging | Distributed Tracing |
+| Availability zone failures | Multi-AZ |
+| Regional disaster recovery | Multi-Region Strategy |
+
+For every decision include:
+
+- Problem.
+- Candidate solution.
+- Why it helps.
+- Preconditions.
+- When not to use it.
+- Trade-offs.
+- Failure modes.
+- Alternatives.
+- Relevant technologies.
+
+Do not teach simplistic rules such as:
+
+- High traffic always requires microservices.
+- NoSQL is always faster than SQL.
+- Every distributed system requires Kafka.
+- Every production application requires Kubernetes.
+- Eventual consistency always requires NoSQL.
+- Redis solves all database performance problems.
+
+### Module 06 — Interactive Architecture Builder
+
+Duration: 15 minutes.
+
+This is the core product feature.
+
+Implement a real architecture builder using React Flow.
+
+Required features:
+
+- Drag-and-drop components.
+- Connect nodes.
+- Remove nodes.
+- Zoom.
+- Pan.
+- Fit view.
+- MiniMap.
+- Architecture component palette.
+- Node configuration.
+- Node details panel.
+- Undo and redo.
+- Reset architecture.
+- Load predefined architectures.
+- Save architecture locally.
+- Import architecture JSON.
+- Export architecture JSON.
+- Export architecture as PNG when feasible.
+- Fullscreen presentation mode.
+
+Use custom architecture nodes with visually distinct categories.
+
+Categories:
+
+- Clients.
+- Networking.
+- Security.
+- Compute.
+- APIs.
+- Communication.
+- Caching.
+- Databases.
+- Storage.
+- Observability.
+- Infrastructure.
+- Artificial Intelligence.
+
+Each node must contain structured metadata.
+
+Each edge should support meaningful labels such as:
+
+- HTTPS.
+- REST.
+- gRPC.
+- WebSocket.
+- SQL.
+- Publish.
+- Consume.
+- Replication.
+- Cache Lookup.
+- Event Stream.
+
+Provide two builder modes.
+
+#### Guided Mode
+
+Generate a candidate architecture based on requirements and deterministic decision rules.
+
+#### Free Design Mode
+
+Allow users to create their own architecture without automatic restrictions.
+
+Do not rely on OpenAI for deterministic architecture generation.
+
+Build a typed architecture decision engine that evaluates requirements and produces:
+
+- Recommended components.
+- Optional components.
+- Components that may be unnecessary.
+- Decision explanations.
+- Assumptions.
+- Trade-offs.
+- Potential bottlenecks.
+- Suggested validation steps.
+
+Every recommendation must be explainable.
+
+When requirements change, allow the user to regenerate or compare architecture recommendations without silently destroying manually created diagrams.
+
+### Module 07 — Live Challenge and AI Mentor
+
+Duration: 15 minutes.
+
+Create an interactive challenge system.
+
+Include at least these predefined exercises:
+
+1. URL Shortener.
+2. E-commerce Platform.
+3. WhatsApp-like Messaging System.
+4. Netflix-like Video Streaming.
+5. Uber-like Ride Sharing.
+6. Banking and Payment System.
+7. Notification System.
+8. Distributed Rate Limiter.
+9. Social Media Feed.
+10. AI-Powered RAG Platform.
+
+Every challenge must include:
+
+- Difficulty.
+- Problem statement.
+- Business context.
+- Functional requirements.
+- Non-functional requirements.
+- Initial capacity assumptions.
+- Interviewer questions.
+- Progressive constraints.
+- Expected architectural considerations.
+- Common mistakes.
+- Trade-offs.
+
+Provide a dedicated instructor scenario:
+
+**Design an E-commerce Platform**
+
+Progressive rounds:
+
+Round 1: 1,000 daily active users.
+
+Round 2: 1 million daily active users.
+
+Round 3: Black Friday with a significant traffic spike.
+
+Round 4: Global expansion.
+
+Round 5: Prevent overselling and duplicate payments.
+
+Round 6: Handle payment provider failures and asynchronous processing.
+
+Allow the instructor to reveal each round manually.
+
+The objective is to demonstrate how an architecture evolves as requirements change.
+
+### Module 08 — System Design Interview Framework
+
+Duration: 5 minutes.
+
+Teach a reusable 45-minute interview structure:
+
+- Requirements Gathering: 5 minutes.
+- Capacity Estimation: 5 minutes.
+- API and Data Modeling: 5 minutes.
+- High-Level Design: 10 minutes.
+- Deep Dive and Scaling: 15 minutes.
+- Trade-offs and Conclusion: 5 minutes.
+
+Include example English phrases candidates can use during international interviews.
+
+Examples:
+
+"Before jumping into the architecture, I would like to clarify the functional and non-functional requirements."
+
+"Based on these assumptions, I would start with the simplest architecture that satisfies the requirements."
+
+"The main trade-off here is between consistency, availability, and operational complexity."
+
+"I would validate this assumption through load testing and production metrics."
+
+### Module 09 — Final Checklist and Q&A
+
+Duration: 5 minutes.
+
+Create an interactive checklist covering:
+
+- Requirements clarified.
+- Scope defined.
+- Assumptions documented.
+- Capacity estimated.
+- APIs identified.
+- Data model explained.
+- High-level architecture designed.
+- Bottlenecks identified.
+- Scaling strategy explained.
+- Consistency discussed.
+- Failure scenarios considered.
+- Security considered.
+- Observability considered.
+- Trade-offs justified.
+- Unnecessary complexity avoided.
+
+Allow users to export a concise System Design interview cheat sheet.
+
+---
+
+## 8. Architecture Component Knowledge Base
+
+Create a structured knowledge base containing at least 40 architectural components and patterns.
+
+Include:
+
+- DNS.
+- CDN.
+- WAF.
+- Load Balancer.
+- API Gateway.
+- Reverse Proxy.
+- Rate Limiter.
+- Authentication.
+- Authorization.
+- Monolith.
+- Modular Monolith.
+- Microservices.
+- Serverless Functions.
+- Containers.
+- Auto Scaling.
+- Redis.
+- Distributed Cache.
+- Cache-Aside.
+- SQL Database.
+- Document Database.
+- Key-Value Database.
+- Wide-Column Database.
+- Graph Database.
+- Time-Series Database.
+- Vector Database.
+- Read Replicas.
+- Sharding.
+- Partitioning.
+- Object Storage.
+- Search Engine.
+- Message Queue.
+- Event Streaming.
+- Pub/Sub.
+- Background Workers.
+- WebSockets.
+- SSE.
+- Circuit Breaker.
+- Retry with Backoff.
+- Idempotency.
+- Saga.
+- Transactional Outbox.
+- Dead Letter Queue.
+- Distributed Tracing.
+- Metrics.
+- Logging.
+- Backups.
+- Multi-AZ.
+- Multi-Region.
+- Disaster Recovery.
+- LLM Gateway.
+- Embedding Service.
+
+Use typed, structured educational data rather than embedding large amounts of content directly inside UI components.
+
+Reuse this knowledge base across the blueprint, decision matrix, architecture builder, and challenges.
+
+---
+
+## 9. OpenAI Integration
+
+Implement a secure NestJS backend.
+
+The OpenAI API key must never be exposed to the frontend.
+
+Use the official OpenAI SDK and a supported API interface.
+
+Configure the model through environment variables.
+
+Create:
+
+```env
+PORT=3001
+NODE_ENV=development
+OPENAI_API_KEY=
+OPENAI_MODEL=
+FRONTEND_URL=http://localhost:5173
+AI_ENABLED=false
+AI_MAX_OUTPUT_TOKENS=2000
+AI_REQUEST_TIMEOUT_MS=30000
+```
+
+Never hardcode real credentials.
+
+Never use a frontend environment variable for the OpenAI API key.
+
+Never log secrets.
+
+Never include credentials in documentation, test fixtures, screenshots, or Git history.
+
+### API endpoints
+
+```http
+GET /api/health
+GET /api/ai/status
+
+POST /api/ai/generate-challenge
+POST /api/ai/evaluate-architecture
+POST /api/ai/hint
+POST /api/ai/stress-test
+POST /api/ai/simulate-interviewer
+```
+
+### AI capabilities
+
+#### Generate Challenge
+
+Generate a structured System Design exercise based on:
+
+- Difficulty.
+- Business domain.
+- Target seniority.
+- Technical focus.
+
+#### Evaluate Architecture
+
+Accept:
+
+- Problem statement.
+- Functional requirements.
+- Non-functional requirements.
+- Capacity estimates.
+- Architecture nodes.
+- Architecture edges.
+- User decisions.
+- User assumptions.
+
+Evaluate the architecture against the supplied requirements.
+
+Do not reward complexity for its own sake.
+
+#### Give Me a Hint
+
+Provide progressive guidance without revealing the entire solution.
+
+#### Stress Test Architecture
+
+Generate failure scenarios such as:
+
+- Database failure.
+- Cache failure.
+- Traffic spike.
+- Message duplication.
+- Network partition.
+- Third-party API outage.
+- Regional outage.
+- Queue backlog.
+
+#### Simulate Interviewer
+
+Generate contextual interview questions based on the current architecture.
+
+### Structured evaluation response
+
+Use structured model outputs where supported and validate all responses at runtime.
+
+Return a contract similar to:
+
+```typescript
+interface ArchitectureEvaluation {
+  overallScore: number;
+  summary: string;
+  strengths: string[];
+  criticalIssues: string[];
+  improvements: string[];
+  assumptionsToValidate: string[];
+  unnecessaryComplexity: string[];
+  categories: {
+    requirementsCoverage: number;
+    scalability: number;
+    dataModeling: number;
+    reliability: number;
+    security: number;
+    observability: number;
+    tradeOffs: number;
+  };
+  interviewerQuestions: string[];
+  suggestedNextSteps: string[];
+}
+```
+
+Treat scores as educational guidance, not an objective certification of seniority.
+
+Validate score ranges and response schemas.
+
+Clearly distinguish AI-generated feedback from deterministic validation.
+
+### AI mentor security
+
+- Treat user-provided content as untrusted data.
+- Keep system instructions separate from user input.
+- Validate and limit payload sizes.
+- Apply rate limiting.
+- Apply request timeouts.
+- Restrict model configuration to server-side settings.
+- Limit output tokens.
+- Avoid rendering unsafe HTML.
+- Return sanitized error messages.
+- Do not allow arbitrary tool execution.
+- Do not allow the client to override system prompts.
+- Disable public AI access by default.
+- Require an explicit access-control strategy before enabling AI on a public deployment.
+
+### Offline fallback
+
+The entire educational application must work without OpenAI.
+
+If AI is disabled, unavailable, or missing configuration:
+
+- Display a clear status indicator.
+- Keep all deterministic features available.
+- Provide predefined educational hints.
+- Provide deterministic architecture checks.
+- Keep all predefined challenges accessible.
+- Do not fabricate AI responses.
+- Do not crash the application.
+
+Use mocked OpenAI responses for automated tests.
+
+---
+
+## 10. Presentation Mode
+
+Implement a dedicated presentation mode for live teaching.
+
+Features:
+
+- Fullscreen support.
+- Large typography.
+- Large diagrams.
+- Hide unnecessary controls.
+- Previous and next module navigation.
+- Keyboard shortcuts.
+- Escape to exit.
+- Lesson progress indicator.
+- Module duration.
+- Optional countdown timer.
+- Instructor notes that can be explicitly shown or hidden.
+- Reset individual exercises.
+
+Suggested keyboard shortcuts:
+
+- Right Arrow: next module.
+- Left Arrow: previous module.
+- F: fullscreen.
+- Escape: exit presentation mode.
+
+Do not intercept shortcuts when the user is typing into an input or editing a diagram.
+
+---
+
+## 11. State Management and Persistence
+
+Use Zustand for shared application state.
+
+Persist only appropriate educational state in LocalStorage:
+
+- Lesson progress.
+- Theme preference.
+- Calculator settings.
+- Current challenge.
+- Architecture nodes.
+- Architecture edges.
+- Saved exercises.
+- Optional evaluation history.
+
+Do not persist secrets.
+
+Version persisted schemas.
+
+Handle invalid or outdated LocalStorage data gracefully.
+
+Provide a reset option.
+
+Avoid excessive writes to LocalStorage during diagram interactions.
+
+---
+
+## 12. Testing Strategy
+
+Create meaningful automated tests.
+
+### Frontend unit tests
+
+Cover:
+
+- Capacity formulas.
+- Unit conversions.
+- Read/write ratios.
+- Availability calculations.
+- Cache estimation.
+- Architecture decision rules.
+- Input validation.
+- Persistence behavior.
+- Import/export schema validation.
+
+### Frontend component tests
+
+Cover:
+
+- Calculator updates.
+- Requirements wizard.
+- Decision matrix filters.
+- Challenge selection.
+- AI disabled state.
+- Architecture builder core interactions where practical.
+
+### Backend tests
+
+Cover:
+
+- Health endpoint.
+- AI status endpoint.
+- DTO validation.
+- Missing OpenAI configuration.
+- Successful mocked OpenAI responses.
+- Invalid model responses.
+- Timeout handling.
+- Error sanitization.
+- Rate limiting where practical.
+
+### End-to-end smoke tests
+
+Use Playwright if available and practical.
+
+Validate the main user journey:
+
+1. Open the application.
+2. Navigate through lesson modules.
+3. Change calculator inputs.
+4. Generate an architecture recommendation.
+5. Load a predefined challenge.
+6. Save and reload architecture state.
+7. Verify that AI-disabled mode works correctly.
+
+Do not make paid OpenAI API calls during automated testing.
+
+Do not claim that tests passed unless they were actually executed successfully.
+
+---
+
+## 13. Local Development
+
+The application must be easy to start.
+
+Provide root-level scripts similar to:
+
+```bash
+npm install
+npm run dev
+npm run dev:frontend
+npm run dev:backend
+npm run build
+npm run lint
+npm run typecheck
+npm run test
+```
+
+Expected local URLs:
+
+```text
+Frontend: http://localhost:5173
+Backend:  http://localhost:3001
+```
+
+Configure Vite development proxying for `/api` where appropriate.
+
+Provide Dockerfiles and Docker Compose configuration after the core application is working.
+
+Do not require Docker for normal local development.
+
+Do not require a database.
+
+---
+
+## 14. Deployment Strategy
+
+The application must support two deployment modes.
+
+### Mode A — Static Frontend
+
+Deploy the React production build to static hosting, including Hostinger.
+
+Requirements:
+
+- All educational modules work.
+- Calculator works.
+- Architecture builder works.
+- LocalStorage works.
+- Predefined challenges work.
+- Deterministic architecture recommendations work.
+- AI features are gracefully disabled when no backend is configured.
+
+Support SPA routing through suitable hosting configuration or an appropriate routing strategy.
+
+Document the deployment procedure.
+
+### Mode B — Full Stack
+
+Deploy React and NestJS using:
+
+- A Node.js-compatible hosting provider.
+- A VPS.
+- Docker Compose.
+- Nginx reverse proxy where appropriate.
+
+Support a configurable public API base URL.
+
+Prefer same-origin `/api` routing when possible.
+
+Document HTTPS, CORS, environment variables, access control, and deployment requirements.
+
+Do not assume every Hostinger plan supports Node.js applications.
+
+Do not deploy anything automatically.
+
+---
+
+## 15. Public GitHub Repository Requirements
+
+Prepare the repository for public visibility.
+
+Create a professional README containing:
+
+- Project overview.
+- Educational purpose.
+- Main features.
+- Architecture diagram.
+- Technology stack.
+- Screenshots if genuinely captured.
+- Local setup.
+- Environment configuration.
+- Available scripts.
+- Deployment instructions.
+- Testing instructions.
+- AI integration.
+- Offline mode.
+- Contribution guidelines.
+- Project roadmap.
+
+Use Mermaid for repository architecture diagrams.
+
+Create:
+
+- `CONTRIBUTING.md`
+- `SECURITY.md`
+- `.env.example`
+- `.gitignore`
+- `AGENTS.md`
+- GitHub Actions CI workflow.
+
+Recommend an MIT license for original project code, but do not apply a license without repository owner confirmation.
+
+Ensure third-party assets and dependencies have compatible usage rights.
+
+Do not imply that the project is an official Coders product or that Coders endorses the repository unless explicitly authorized.
+
+Use original visual assets or appropriately licensed alternatives.
+
+Ensure `.gitignore` excludes:
+
+```gitignore
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+playwright-report/
+test-results/
+```
+
+Before completing the work, inspect the repository for accidentally exposed secrets.
+
+Do not commit or publish real API credentials.
+
+---
+
+## 16. Implementation Milestones
+
+### M0 — Discovery and Planning
+
+- Inspect repository.
+- Analyze visual reference.
+- Create design system.
+- Create implementation plan.
+- Define architecture.
+
+### M1 — Project Foundation
+
+- Initialize frontend and backend.
+- Configure TypeScript.
+- Configure workspace scripts.
+- Create application layout.
+- Implement navigation and visual identity.
+
+### M2 — Educational Masterclass
+
+- Implement all nine lesson modules.
+- Create architecture knowledge base.
+- Implement lesson progress.
+- Implement presentation navigation.
+
+### M3 — Capacity Calculator and Decision Matrix
+
+- Implement deterministic formulas.
+- Create calculator interface.
+- Implement decision matrix.
+- Add unit tests.
+
+### M4 — Interactive Architecture Builder
+
+- Implement React Flow.
+- Implement custom nodes.
+- Implement component palette.
+- Implement deterministic decision engine.
+- Implement predefined architectures.
+- Implement local persistence.
+
+### M5 — Challenges and Interview Framework
+
+- Implement predefined exercises.
+- Implement progressive e-commerce challenge.
+- Implement interview framework.
+- Implement final checklist.
+
+### M6 — AI Mentor
+
+- Implement NestJS endpoints.
+- Integrate OpenAI.
+- Implement structured evaluations.
+- Implement offline fallback.
+- Add backend tests.
+
+### M7 — Quality and Public Repository Readiness
+
+- Run tests.
+- Run linting.
+- Run type checking.
+- Run production builds.
+- Review accessibility.
+- Review security.
+- Create documentation.
+- Configure GitHub Actions.
+- Prepare deployment instructions.
+
+After each milestone, record:
+
+- Completed functionality.
+- Files created or modified.
+- Tests executed.
+- Known limitations.
+- Architectural decisions.
+- Suggested Git commit title.
+- Suggested Git commit description.
+
+---
+
+## 17. Time-Critical Delivery Strategy
+
+The first live masterclass is imminent.
+
+Prioritize delivering a usable educational application as early as possible.
+
+Critical path:
+
+1. Application shell and visual identity.
+2. Complete educational content.
+3. Universal architecture blueprint.
+4. Functional capacity calculator.
+5. Architecture decision matrix.
+6. Interactive architecture builder.
+7. Progressive e-commerce challenge.
+
+These features must work without the backend.
+
+After the critical path is complete, implement:
+
+- AI mentor.
+- Advanced builder features.
+- Additional challenges.
+- Export functionality.
+- Presentation enhancements.
+- Docker.
+- Extended automated testing.
+- Public repository documentation.
+
+Do not spend excessive time on initial planning, infrastructure, animations, or configuration.
+
+If a dependency or advanced feature blocks progress, implement a simpler functional alternative and document the trade-off.
+
+Do not leave the entire application unusable because a secondary feature is incomplete.
+
+---
+
+## 18. Definition of Done
+
+The project is considered complete when:
+
+- The application starts locally.
+- The React frontend builds successfully.
+- The NestJS backend builds successfully.
+- All nine lesson modules contain real educational content.
+- The capacity calculator produces mathematically correct results.
+- The architecture decision matrix is searchable.
+- The architecture builder is interactive.
+- Requirements can generate deterministic architecture recommendations.
+- Predefined challenges are usable.
+- The progressive e-commerce exercise works.
+- LocalStorage persistence works.
+- The application remains usable without OpenAI.
+- The OpenAI key is stored exclusively on the backend.
+- Automated tests cover critical business logic.
+- Public repository documentation is complete.
+- No secrets are exposed.
+- The application is suitable for live presentation.
+
+Report any unmet acceptance criteria explicitly.
+
+---
+
+## 19. Final Delivery Report
+
+At the end of implementation, provide a concise but complete report containing:
+
+1. Executive summary.
+2. Implemented features.
+3. Architecture overview.
+4. Repository structure.
+5. Local development commands.
+6. OpenAI configuration instructions.
+7. Test results.
+8. Build results.
+9. Security review.
+10. Known limitations.
+11. Remaining improvements.
+12. Suggested Git commit titles and descriptions.
+13. Deployment instructions.
+14. Recommended live masterclass flow.
+
+Clearly distinguish completed, partially completed, and pending functionality.
+
+Do not invent successful test results or claim that unfinished features work.
+
+---
+
+## 20. Start Now
+
+Begin by inspecting the repository and the visual reference website.
+
+Create the implementation plan and design system.
+
+Then immediately proceed with implementation using the Compound Engineering cycle.
+
+Do not stop after planning.
+
+Do not wait for approval between milestones.
+
+Prioritize the critical path and deliver a working application as early as possible.
+
+Build this as a professional, open-source educational engineering product that developers can continue using after the masterclass.
+
+**The goal is not to teach developers to memorize architectures. The goal is to teach them how to reason about architecture.**
+
+</user_query>

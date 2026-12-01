@@ -1,0 +1,449 @@
+### Module 01 — Introduction to System Design
+
+Duration: 10 minutes.
+
+Explain:
+
+- What System Design is.
+- What interviewers evaluate.
+- Why memorizing architectures is insufficient.
+- Functional requirements.
+- Non-functional requirements.
+- Constraints and assumptions.
+- Architectural reasoning.
+- Trade-offs.
+- Overengineering.
+- Why every architecture depends on context.
+
+Core principle:
+
+**Start simple. Identify bottlenecks. Scale based on requirements. Justify every decision.**
+
+### Module 02 — Universal Architecture Blueprint
+
+Duration: 10 minutes.
+
+Introduce the eight universal architecture layers:
+
+1. Client Layer.
+2. Edge and Network Layer.
+3. API and Access Layer.
+4. Application Layer.
+5. Communication Layer.
+6. Performance Layer.
+7. Data and Storage Layer.
+8. Infrastructure and Reliability Layer.
+
+Create an interactive architecture diagram using React Flow.
+
+Include components such as:
+
+- Web Client.
+- Mobile Client.
+- DNS.
+- CDN.
+- WAF.
+- Load Balancer.
+- API Gateway.
+- Authentication Service.
+- Application Server.
+- Microservices.
+- Redis.
+- Message Broker.
+- Async Workers.
+- SQL Database.
+- NoSQL Database.
+- Read Replicas.
+- Object Storage.
+- Search Engine.
+- Observability.
+
+Every component must be clickable.
+
+When clicked, display:
+
+- What it is.
+- What problem it solves.
+- When to use it.
+- When not to use it.
+- Advantages.
+- Disadvantages.
+- Alternatives.
+- Common interview questions.
+- AWS, Azure, and GCP equivalents where applicable.
+
+Clearly explain that the blueprint is a reference catalog, not a mandatory architecture.
+
+### Module 03 — Requirements Gathering
+
+Duration: 10 minutes.
+
+Create an interactive requirements discovery wizard.
+
+Collect:
+
+- Problem statement.
+- Functional requirements.
+- Daily active users.
+- Requests per user.
+- Read/write ratio.
+- Peak traffic.
+- Latency requirements.
+- Availability target.
+- Consistency requirements.
+- Durability requirements.
+- Data access patterns.
+- Geographic distribution.
+- Real-time communication.
+- Asynchronous processing.
+- File storage requirements.
+- Search requirements.
+- Security requirements.
+- Regulatory constraints.
+- Budget constraints.
+
+Allow users to distinguish confirmed requirements from assumptions.
+
+Provide examples of questions candidates should ask interviewers in English, with explanations in Portuguese.
+
+### Module 04 — Capacity Estimation Calculator
+
+Duration: 10 minutes.
+
+Build a fully functional interactive calculator.
+
+Inputs:
+
+- Daily active users.
+- Requests per user per day.
+- Peak traffic multiplier.
+- Read percentage.
+- Write percentage.
+- Average request payload.
+- Average response payload.
+- Average persisted record size.
+- Data retention period.
+- Replication factor.
+- Estimated cache hit ratio.
+- Target availability.
+- Average request latency.
+- Optional sustained throughput per application instance.
+
+Calculate:
+
+- Requests per day.
+- Average RPS.
+- Peak RPS.
+- Read RPS.
+- Write RPS.
+- Daily storage growth.
+- Monthly storage growth.
+- Annual storage growth.
+- Retained storage.
+- Replicated storage.
+- Inbound bandwidth.
+- Outbound bandwidth.
+- Estimated database read traffic after caching.
+- Approximate concurrent in-flight requests using Little's Law.
+- Estimated application instances when instance capacity is supplied.
+- Allowed downtime per day, month, and year.
+
+Use correct mathematical formulas.
+
+Show formulas alongside results.
+
+Core formulas:
+
+```text
+Daily Requests = DAU × Requests Per User
+
+Average RPS = Daily Requests / 86,400
+
+Peak RPS = Average RPS × Peak Multiplier
+
+Read RPS = Total RPS × Read Ratio
+
+Write RPS = Total RPS × Write Ratio
+
+Daily Storage = Daily Writes × Persisted Record Size
+
+Retained Storage = Daily Storage × Retention Days
+
+Replicated Storage = Retained Storage × Replication Factor
+
+Estimated DB Read RPS = Cacheable Read RPS × (1 - Cache Hit Ratio)
+                         + Non-Cacheable Read RPS
+
+Concurrent Requests ≈ RPS × Average Latency in Seconds
+
+Allowed Downtime = Period × (1 - Availability)
+
+Application Instances ≈ ceil(Peak RPS / Sustainable Instance RPS)
+```
+
+Explicitly document assumptions.
+
+Do not confuse concurrent users with concurrent requests.
+
+Do not treat every read request as cacheable unless explicitly configured.
+
+Do not assume every write creates a new record without explaining the storage model.
+
+Do not invent infrastructure throughput limits.
+
+Allow users to reset values and load predefined scenarios.
+
+Add useful charts, explanatory tooltips, and human-readable units.
+
+All calculations must be deterministic and unit-tested.
+
+### Module 05 — Architecture Decision Matrix
+
+Duration: 10 minutes.
+
+Create a searchable and filterable decision matrix.
+
+Include at least the following architectural decisions:
+
+| Problem | Candidate Solution |
+|---|---|
+| High request volume | Load Balancer and Horizontal Scaling |
+| Repeated cacheable reads | Distributed Cache |
+| Database read saturation | Read Replicas |
+| Database write saturation | Write Optimization and Partitioning |
+| Large datasets | Partitioning or Sharding |
+| Global static content | CDN |
+| Long-running processing | Queue and Workers |
+| Domain event propagation | Event-Driven Architecture |
+| Real-time bidirectional communication | WebSockets |
+| Real-time server notifications | SSE |
+| Transactional business invariants | Relational Database and ACID |
+| Flexible document-oriented access patterns | Document Database |
+| Full-text search | Search Engine |
+| Large binary files | Object Storage |
+| Unpredictable traffic | Auto Scaling and Queues |
+| External service failures | Circuit Breaker and Bounded Retries |
+| Duplicate message delivery | Idempotency |
+| Distributed business transactions | Saga Pattern |
+| Reliable event publication | Transactional Outbox |
+| Excessive client requests | Rate Limiting |
+| Data loss prevention | Backups and Replication |
+| Distributed debugging | Distributed Tracing |
+| Availability zone failures | Multi-AZ |
+| Regional disaster recovery | Multi-Region Strategy |
+
+For every decision include:
+
+- Problem.
+- Candidate solution.
+- Why it helps.
+- Preconditions.
+- When not to use it.
+- Trade-offs.
+- Failure modes.
+- Alternatives.
+- Relevant technologies.
+
+Do not teach simplistic rules such as:
+
+- High traffic always requires microservices.
+- NoSQL is always faster than SQL.
+- Every distributed system requires Kafka.
+- Every production application requires Kubernetes.
+- Eventual consistency always requires NoSQL.
+- Redis solves all database performance problems.
+
+### Module 06 — Interactive Architecture Builder
+
+Duration: 15 minutes.
+
+This is the core product feature.
+
+Implement a real architecture builder using React Flow.
+
+Required features:
+
+- Drag-and-drop components.
+- Connect nodes.
+- Remove nodes.
+- Zoom.
+- Pan.
+- Fit view.
+- MiniMap.
+- Architecture component palette.
+- Node configuration.
+- Node details panel.
+- Undo and redo.
+- Reset architecture.
+- Load predefined architectures.
+- Save architecture locally.
+- Import architecture JSON.
+- Export architecture JSON.
+- Export architecture as PNG when feasible.
+- Fullscreen presentation mode.
+
+Use custom architecture nodes with visually distinct categories.
+
+Categories:
+
+- Clients.
+- Networking.
+- Security.
+- Compute.
+- APIs.
+- Communication.
+- Caching.
+- Databases.
+- Storage.
+- Observability.
+- Infrastructure.
+- Artificial Intelligence.
+
+Each node must contain structured metadata.
+
+Each edge should support meaningful labels such as:
+
+- HTTPS.
+- REST.
+- gRPC.
+- WebSocket.
+- SQL.
+- Publish.
+- Consume.
+- Replication.
+- Cache Lookup.
+- Event Stream.
+
+Provide two builder modes.
+
+#### Guided Mode
+
+Generate a candidate architecture based on requirements and deterministic decision rules.
+
+#### Free Design Mode
+
+Allow users to create their own architecture without automatic restrictions.
+
+Do not rely on OpenAI for deterministic architecture generation.
+
+Build a typed architecture decision engine that evaluates requirements and produces:
+
+- Recommended components.
+- Optional components.
+- Components that may be unnecessary.
+- Decision explanations.
+- Assumptions.
+- Trade-offs.
+- Potential bottlenecks.
+- Suggested validation steps.
+
+Every recommendation must be explainable.
+
+When requirements change, allow the user to regenerate or compare architecture recommendations without silently destroying manually created diagrams.
+
+### Module 07 — Live Challenge and AI Mentor
+
+Duration: 15 minutes.
+
+Create an interactive challenge system.
+
+Include at least these predefined exercises:
+
+1. URL Shortener.
+2. E-commerce Platform.
+3. WhatsApp-like Messaging System.
+4. Netflix-like Video Streaming.
+5. Uber-like Ride Sharing.
+6. Banking and Payment System.
+7. Notification System.
+8. Distributed Rate Limiter.
+9. Social Media Feed.
+10. AI-Powered RAG Platform.
+
+Every challenge must include:
+
+- Difficulty.
+- Problem statement.
+- Business context.
+- Functional requirements.
+- Non-functional requirements.
+- Initial capacity assumptions.
+- Interviewer questions.
+- Progressive constraints.
+- Expected architectural considerations.
+- Common mistakes.
+- Trade-offs.
+
+Provide a dedicated instructor scenario:
+
+**Design an E-commerce Platform**
+
+Progressive rounds:
+
+Round 1: 1,000 daily active users.
+
+Round 2: 1 million daily active users.
+
+Round 3: Black Friday with a significant traffic spike.
+
+Round 4: Global expansion.
+
+Round 5: Prevent overselling and duplicate payments.
+
+Round 6: Handle payment provider failures and asynchronous processing.
+
+Allow the instructor to reveal each round manually.
+
+The objective is to demonstrate how an architecture evolves as requirements change.
+
+### Module 08 — System Design Interview Framework
+
+Duration: 5 minutes.
+
+Teach a reusable 45-minute interview structure:
+
+- Requirements Gathering: 5 minutes.
+- Capacity Estimation: 5 minutes.
+- API and Data Modeling: 5 minutes.
+- High-Level Design: 10 minutes.
+- Deep Dive and Scaling: 15 minutes.
+- Trade-offs and Conclusion: 5 minutes.
+
+Include example English phrases candidates can use during international interviews.
+
+Examples:
+
+"Before jumping into the architecture, I would like to clarify the functional and non-functional requirements."
+
+"Based on these assumptions, I would start with the simplest architecture that satisfies the requirements."
+
+"The main trade-off here is between consistency, availability, and operational complexity."
+
+"I would validate this assumption through load testing and production metrics."
+
+### Module 09 — Final Checklist and Q&A
+
+Duration: 5 minutes.
+
+Create an interactive checklist covering:
+
+- Requirements clarified.
+- Scope defined.
+- Assumptions documented.
+- Capacity estimated.
+- APIs identified.
+- Data model explained.
+- High-level architecture designed.
+- Bottlenecks identified.
+- Scaling strategy explained.
+- Consistency discussed.
+- Failure scenarios considered.
+- Security considered.
+- Observability considered.
+- Trade-offs justified.
+- Unnecessary complexity avoided.
+
+Allow users to export a concise System Design interview cheat sheet.
+
+---
+

@@ -1,0 +1,25 @@
+### Module 08 — System Design Interview Framework
+
+Duration: 5 minutes.
+
+Teach a reusable 45-minute interview structure:
+
+- Requirements Gathering: 5 minutes.
+- Capacity Estimation: 5 minutes.
+- API and Data Modeling: 5 minutes.
+- High-Level Design: 10 minutes.
+- Deep Dive and Scaling: 15 minutes.
+- Trade-offs and Conclusion: 5 minutes.
+
+Include example English phrases candidates can use during international interviews.
+
+Examples:
+
+"Before jumping into the architecture, I would like to clarify the functional and non-functional requirements."
+
+"Based on these assumptions, I would start with the simplest architecture that satisfies the requirements."
+
+"The main trade-off here is between consistency, availability, and operational complexity."
+
+"I would validate this assumption through load testing and production metrics."
+

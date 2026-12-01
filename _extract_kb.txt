@@ -1,0 +1,64 @@
+## 8. Architecture Component Knowledge Base
+
+Create a structured knowledge base containing at least 40 architectural components and patterns.
+
+Include:
+
+- DNS.
+- CDN.
+- WAF.
+- Load Balancer.
+- API Gateway.
+- Reverse Proxy.
+- Rate Limiter.
+- Authentication.
+- Authorization.
+- Monolith.
+- Modular Monolith.
+- Microservices.
+- Serverless Functions.
+- Containers.
+- Auto Scaling.
+- Redis.
+- Distributed Cache.
+- Cache-Aside.
+- SQL Database.
+- Document Database.
+- Key-Value Database.
+- Wide-Column Database.
+- Graph Database.
+- Time-Series Database.
+- Vector Database.
+- Read Replicas.
+- Sharding.
+- Partitioning.
+- Object Storage.
+- Search Engine.
+- Message Queue.
+- Event Streaming.
+- Pub/Sub.
+- Background Workers.
+- WebSockets.
+- SSE.
+- Circuit Breaker.
+- Retry with Backoff.
+- Idempotency.
+- Saga.
+- Transactional Outbox.
+- Dead Letter Queue.
+- Distributed Tracing.
+- Metrics.
+- Logging.
+- Backups.
+- Multi-AZ.
+- Multi-Region.
+- Disaster Recovery.
+- LLM Gateway.
+- Embedding Service.
+
+Use typed, structured educational data rather than embedding large amounts of content directly inside UI components.
+
+Reuse this knowledge base across the blueprint, decision matrix, architecture builder, and challenges.
+
+---
+

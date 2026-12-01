@@ -1,0 +1,56 @@
+Live Challenge and AI Mentor
+
+Duration: 15 minutes.
+
+Create an interactive challenge system.
+
+Include at least these predefined exercises:
+
+1. URL Shortener.
+2. E-commerce Platform.
+3. WhatsApp-like Messaging System.
+4. Netflix-like Video Streaming.
+5. Uber-like Ride Sharing.
+6. Banking and Payment System.
+7. Notification System.
+8. Distributed Rate Limiter.
+9. Social Media Feed.
+10. AI-Powered RAG Platform.
+
+Every challenge must include:
+
+- Difficulty.
+- Problem statement.
+- Business context.
+- Functional requirements.
+- Non-functional requirements.
+- Initial capacity assumptions.
+- Interviewer questions.
+- Progressive constraints.
+- Expected architectural considerations.
+- Common mistakes.
+- Trade-offs.
+
+Provide a dedicated instructor scenario:
+
+**Design an E-commerce Platform**
+
+Progressive rounds:
+
+Round 1: 1,000 daily active users.
+
+Round 2: 1 million daily active users.
+
+Round 3: Black Friday with a significant traffic spike.
+
+Round 4: Global expansion.
+
+Round 5: Prevent overselling and duplicate payments.
+
+Round 6: Handle payment provider failures and asynchronous processing.
+
+Allow the instructor to reveal each round manually.
+
+The objective is to demonstrate how an architecture evolves as requirements change.
+
+### 

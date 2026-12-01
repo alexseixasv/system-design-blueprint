@@ -1,0 +1,26 @@
+### Module 09 — Final Checklist and Q&A
+
+Duration: 5 minutes.
+
+Create an interactive checklist covering:
+
+- Requirements clarified.
+- Scope defined.
+- Assumptions documented.
+- Capacity estimated.
+- APIs identified.
+- Data model explained.
+- High-level architecture designed.
+- Bottlenecks identified.
+- Scaling strategy explained.
+- Consistency discussed.
+- Failure scenarios considered.
+- Security considered.
+- Observability considered.
+- Trade-offs justified.
+- Unnecessary complexity avoided.
+
+Allow users to export a concise System Design interview cheat sheet.
+
+---
+
